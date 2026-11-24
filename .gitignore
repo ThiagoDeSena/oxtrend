@@ -1,0 +1,32 @@
+# Java & Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.jar
+*.war
+*.ear
+*.log
+
+# IDEs (IntelliJ, VS Code, Eclipse)
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Variáveis de Ambiente e Segredos
+.env
+.env.*
+application-local.yml
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
+
+# Futuros módulos (Frontend React & IA Python)
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.venv/
+venv/

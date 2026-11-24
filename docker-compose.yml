@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: oxtrend-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: oxtrend_db
+      POSTGRES_USER: oxtrend_user
+      POSTGRES_PASSWORD: oxtrend_password_dev
+      TZ: America/Fortaleza
+    ports:
+      - "5435:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

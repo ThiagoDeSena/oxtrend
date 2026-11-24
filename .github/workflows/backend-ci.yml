@@ -1,0 +1,33 @@
+name: Backend CI - OxTrend API
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'oxtrend-api/**'
+      - '.github/workflows/backend-ci.yml'
+  pull_request:
+    branches: [ main, develop ]
+    paths:
+      - 'oxtrend-api/**'
+
+jobs:
+  build-and-compile:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./oxtrend-api
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Compilar projeto com Maven
+        run: mvn clean compile -B

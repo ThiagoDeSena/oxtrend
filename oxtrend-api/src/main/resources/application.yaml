@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: oxtrend-api
+  datasource:
+    url: jdbc:postgresql://localhost:5435/oxtrend_db
+    username: oxtrend_user
+    password: oxtrend_password_dev
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    open-in-view: false
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+  server:
+    port: 8080

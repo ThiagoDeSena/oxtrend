@@ -4,6 +4,12 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
+### Variáveis de Ambiente e Segredos ###
+.env
+.env.*
+**/application-local.yml
+**/application-local.yaml
+
 ### STS ###
 .apt_generated
 .classpath

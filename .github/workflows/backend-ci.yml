@@ -10,6 +10,7 @@ on:
     branches: [ main, develop ]
     paths:
       - 'oxtrend-api/**'
+      - '.github/workflows/backend-ci.yml'
 
 jobs:
   build-and-compile:
@@ -29,5 +30,5 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
-      - name: Compilar projeto com Maven
-        run: mvn clean compile -B
+      - name: Compilar projeto e testes com Maven Wrapper
+        run: chmod +x mvnw && ./mvnw clean test-compile -B

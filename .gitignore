@@ -17,7 +17,8 @@ target/
 # Variáveis de Ambiente e Segredos
 .env
 .env.*
-application-local.yml
+**/application-local.yml
+**/application-local.yaml
 
 # Sistema Operacional
 .DS_Store

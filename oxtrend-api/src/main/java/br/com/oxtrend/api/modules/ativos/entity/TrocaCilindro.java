@@ -63,4 +63,11 @@ public class TrocaCilindro {
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private OffsetDateTime createdAt;
+
+    @PrePersist
+    private void prePersist() {
+        if (this.dataInstalacao == null) {
+            this.dataInstalacao = OffsetDateTime.now();
+        }
+    }
 }

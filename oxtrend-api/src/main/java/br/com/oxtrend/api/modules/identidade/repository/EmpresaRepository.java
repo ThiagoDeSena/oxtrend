@@ -1,4 +1,17 @@
 package br.com.oxtrend.api.modules.identidade.repository;
-//Faz buscas SQL na tabela 'empresa'
-public interface EmpresaRepository {
+
+import br.com.oxtrend.api.modules.identidade.entity.Empresa;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+public interface EmpresaRepository extends JpaRepository<Empresa, UUID> {
+
+    Optional<Empresa> findByCnpj(String cnpj);
+
+    boolean existsByCnpj(String cnpj);
+
+    List<Empresa> findAllByAtivoTrue();
 }

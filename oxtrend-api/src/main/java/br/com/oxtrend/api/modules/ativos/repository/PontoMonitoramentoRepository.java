@@ -19,4 +19,8 @@ public interface PontoMonitoramentoRepository extends JpaRepository<PontoMonitor
 
     @EntityGraph(attributePaths = {"setor"})
     Optional<PontoMonitoramento> findByIdAndEmpresaId(UUID id, UUID empresaId);
+
+    @Override
+    @EntityGraph(attributePaths = {"setor"})
+    Optional<PontoMonitoramento> findById(UUID id);
 }

@@ -40,6 +40,8 @@ oxtrend:
       email: ${BOOTSTRAP_SUPER_ADMIN_EMAIL:admin@oxtrend.com.br}
       senha: ${BOOTSTRAP_SUPER_ADMIN_SENHA:OxTrend@2026!}
       precisa-trocar-senha: ${BOOTSTRAP_SUPER_ADMIN_TROCAR_SENHA:true}
+  iot:
+    offline-timeout-minutes: ${IOT_OFFLINE_TIMEOUT_MINUTES:5}
 
 springdoc:
   api-docs:

@@ -26,6 +26,10 @@ public interface DispositivoRepository extends JpaRepository<Dispositivo, UUID> 
     @EntityGraph(attributePaths = {"pontoMonitoramento"})
     Optional<Dispositivo> findByIdAndEmpresaId(UUID id, UUID empresaId);
 
+    @Override
+    @EntityGraph(attributePaths = {"pontoMonitoramento"})
+    Optional<Dispositivo> findById(UUID id);
+
     // Para o job futuro detectar hardwares que pararam de comunicar (OFFLINE)
     List<Dispositivo> findAllByStatusConexaoAndUltimaComunicacaoBefore(
             StatusConexao statusConexao,

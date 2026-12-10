@@ -12,9 +12,12 @@ import java.util.UUID;
 
 public interface DispositivoRepository extends JpaRepository<Dispositivo, UUID> {
 
-    // Hot path do Webhook IoT: carrega dispositivo, ponto (limiares) e empresa em 1 único SELECT
-    @EntityGraph(attributePaths = {"pontoMonitoramento", "empresa"})
+    // Hot path do Webhook IoT: carrega dispositivo, ponto (limiares), setor e empresa em 1 único SELECT
+    @EntityGraph(attributePaths = {"pontoMonitoramento", "pontoMonitoramento.setor", "empresa"})
     Optional<Dispositivo> findByMacAddress(String macAddress);
+
+    @EntityGraph(attributePaths = {"empresa", "pontoMonitoramento", "pontoMonitoramento.setor"})
+    List<Dispositivo> findAllByAtivoTrueAndPontoMonitoramentoIsNotNull();
 
     boolean existsByMacAddress(String macAddress);
 

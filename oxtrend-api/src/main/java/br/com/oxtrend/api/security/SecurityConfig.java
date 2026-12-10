@@ -59,6 +59,7 @@ public class SecurityConfig {
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         // Rotas Machine-to-Machine (AWS Lambda e Serviço IA Python)
                         .requestMatchers(HttpMethod.POST, "/api/v1/telemetria/ingestao").hasRole("IOT_SERVICE")
+                        .requestMatchers("/api/v1/telemetria/ia/**").hasRole("IOT_SERVICE")
                         .requestMatchers("/api/v1/alertas/ia/**").hasRole("IOT_SERVICE")
                         // Todas as demais rotas exigem usuário autenticado via JWT
                         .anyRequest().authenticated()

@@ -21,6 +21,7 @@ public interface NotificacaoRepository extends JpaRepository<Notificacao, UUID> 
     );
 
     // Busca incidentes abertos/reconhecidos para auto-resolver quando o cilindro for trocado
+    @EntityGraph(attributePaths = {"pontoMonitoramento", "pontoMonitoramento.setor", "reconhecidoPorUsuario", "resolvidoPorUsuario"})
     List<Notificacao> findAllByPontoMonitoramentoIdAndStatusIncidenteIn(
             UUID pontoMonitoramentoId,
             Collection<StatusIncidente> status
@@ -51,4 +52,8 @@ public interface NotificacaoRepository extends JpaRepository<Notificacao, UUID> 
 
     @EntityGraph(attributePaths = {"pontoMonitoramento", "pontoMonitoramento.setor", "reconhecidoPorUsuario", "resolvidoPorUsuario"})
     Optional<Notificacao> findByIdAndEmpresaId(UUID id, UUID empresaId);
+
+    @Override
+    @EntityGraph(attributePaths = {"pontoMonitoramento", "pontoMonitoramento.setor", "reconhecidoPorUsuario", "resolvidoPorUsuario"})
+    Optional<Notificacao> findById(UUID id);
 }

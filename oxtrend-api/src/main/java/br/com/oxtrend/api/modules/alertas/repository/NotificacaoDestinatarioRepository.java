@@ -30,5 +30,11 @@ public interface NotificacaoDestinatarioRepository extends JpaRepository<Notific
 
     Optional<NotificacaoDestinatario> findByIdAndUsuarioId(UUID id, UUID usuarioId);
 
+    @EntityGraph(attributePaths = {"notificacao", "notificacao.pontoMonitoramento"})
+    List<NotificacaoDestinatario> findTop50ByUsuarioIdAndCanalOrderByCreatedAtDesc(
+            UUID usuarioId,
+            CanalNotificacao canal
+    );
+
     long countByUsuarioIdAndCanalAndLidoEmIsNull(UUID usuarioId, CanalNotificacao canal);
 }

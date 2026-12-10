@@ -22,6 +22,7 @@ public class IotApiKeyFilter extends OncePerRequestFilter {
 
     public static final String API_KEY_HEADER = "X-OxTrend-Api-Key";
     private static final String INGESTAO_PATH = "/api/v1/telemetria/ingestao";
+    private static final String IA_TELEMETRIA_PREFIX = "/api/v1/telemetria/ia";
     private static final String IA_ALERTAS_PREFIX = "/api/v1/alertas/ia";
 
     private final byte[] expectedApiKeyBytes;
@@ -70,6 +71,8 @@ public class IotApiKeyFilter extends OncePerRequestFilter {
 
     private boolean isMachineRoute(String path) {
         return INGESTAO_PATH.equals(path)
+                || IA_TELEMETRIA_PREFIX.equals(path)
+                || path.startsWith(IA_TELEMETRIA_PREFIX + "/")
                 || IA_ALERTAS_PREFIX.equals(path)
                 || path.startsWith(IA_ALERTAS_PREFIX + "/");
     }

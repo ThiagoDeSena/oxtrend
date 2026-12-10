@@ -40,3 +40,12 @@ oxtrend:
       email: ${BOOTSTRAP_SUPER_ADMIN_EMAIL:admin@oxtrend.com.br}
       senha: ${BOOTSTRAP_SUPER_ADMIN_SENHA:OxTrend@2026!}
       precisa-trocar-senha: ${BOOTSTRAP_SUPER_ADMIN_TROCAR_SENHA:true}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: method
+    persist-authorization: true

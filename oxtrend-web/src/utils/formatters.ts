@@ -1,3 +1,4 @@
+import type { SegmentoEmpresa } from '../types/empresa';
 import type { TipoGas } from '../types/telemetria';
 
 export const TIPO_GAS_LABELS: Record<TipoGas, string> = {
@@ -67,4 +68,25 @@ export function formatRelativeTime(iso: string | null | undefined): string {
 
   const diffDays = Math.floor(diffHours / 24);
   return `há ${diffDays}d`;
+}
+
+export const SEGMENTO_EMPRESA_LABELS: Record<SegmentoEmpresa, string> = {
+  HOSPITALAR: 'Hospitalar',
+  INDUSTRIAL: 'Industrial',
+  LABORATORIAL: 'Laboratorial',
+  OUTRO: 'Outro',
+};
+
+export function formatCnpj(cnpj: string | null | undefined): string {
+  if (!cnpj) return '—';
+  const digits = cnpj.replace(/\D/g, '');
+  if (digits.length !== 14) return cnpj;
+  return digits.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
+}
+
+export function formatDateOnly(isoDate: string | null | undefined): string {
+  if (!isoDate) return '—';
+  const [year, month, day] = isoDate.split('-');
+  if (!year || !month || !day) return isoDate;
+  return `${day}/${month}/${year}`;
 }

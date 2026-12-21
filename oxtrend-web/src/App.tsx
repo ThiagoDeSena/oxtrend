@@ -6,7 +6,11 @@ import { LoginPage } from './pages/LoginPage';
 import { TrocarSenhaPage } from './pages/TrocarSenhaPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { AlertasPage } from './pages/AlertasPage';
-import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage';
+import { PontosPage } from './pages/PontosPage';
+import { DispositivosPage } from './pages/DispositivosPage';
+import { SetoresPage } from './pages/SetoresPage';
+import { UsuariosPage } from './pages/UsuariosPage';
+import { EmpresasPage } from './pages/EmpresasPage';
 
 export function App() {
   return (
@@ -25,57 +29,16 @@ export function App() {
             <Route element={<AppLayout />}>
               <Route path="/" element={<DashboardPage />} />
               <Route path="/alertas" element={<AlertasPage />} />
-
-              <Route
-                path="/pontos"
-                element={
-                  <ModulePlaceholderPage
-                    title="Pontos de Monitoramento & Trocas de Cilindro"
-                    description="Cadastro de pontos monitorados e registro de substituição de cilindros."
-                  />
-                }
-              />
+              <Route path="/pontos" element={<PontosPage />} />
 
               <Route element={<ProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN_EMPRESA']} />}>
-                <Route
-                  path="/dispositivos"
-                  element={
-                    <ModulePlaceholderPage
-                      title="Dispositivos IoT (ESP32 / WT32-ETH01)"
-                      description="Gestão de placas, MAC Address e vínculo 1:1 com pontos."
-                    />
-                  }
-                />
-                <Route
-                  path="/setores"
-                  element={
-                    <ModulePlaceholderPage
-                      title="Setores"
-                      description="Cadastro de alas hospitalares e setores monitorados."
-                    />
-                  }
-                />
-                <Route
-                  path="/usuarios"
-                  element={
-                    <ModulePlaceholderPage
-                      title="Usuários e Permissões"
-                      description="Gestão de operadores, gestores e assinantes de alertas."
-                    />
-                  }
-                />
+                <Route path="/dispositivos" element={<DispositivosPage />} />
+                <Route path="/setores" element={<SetoresPage />} />
+                <Route path="/usuarios" element={<UsuariosPage />} />
               </Route>
 
               <Route element={<ProtectedRoute allowedRoles={['SUPER_ADMIN']} />}>
-                <Route
-                  path="/empresas"
-                  element={
-                    <ModulePlaceholderPage
-                      title="Empresas (Tenants)"
-                      description="Gestão global de hospitais, indústrias e laboratórios clientes."
-                    />
-                  }
-                />
+                <Route path="/empresas" element={<EmpresasPage />} />
               </Route>
             </Route>
           </Route>

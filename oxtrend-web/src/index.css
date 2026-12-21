@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+
+  /* Evita ícone duplicado nativo de senha no Microsoft Edge / Windows */
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+  }
+}

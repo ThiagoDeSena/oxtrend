@@ -4,6 +4,8 @@ import { ProtectedRoute } from './components/layout/ProtectedRoute';
 import { AppLayout } from './components/layout/AppLayout';
 import { LoginPage } from './pages/LoginPage';
 import { TrocarSenhaPage } from './pages/TrocarSenhaPage';
+import { DashboardPage } from './pages/DashboardPage';
+import { AlertasPage } from './pages/AlertasPage';
 import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage';
 
 export function App() {
@@ -21,24 +23,9 @@ export function App() {
           {/* Rotas autenticadas dentro do layout principal */}
           <Route element={<ProtectedRoute />}>
             <Route element={<AppLayout />}>
-              <Route
-                path="/"
-                element={
-                  <ModulePlaceholderPage
-                    title="Dashboard em Tempo Real"
-                    description="Cards de pressão, nível %, status ONLINE/OFFLINE e gráfico histórico serão implementados na próxima branch."
-                  />
-                }
-              />
-              <Route
-                path="/alertas"
-                element={
-                  <ModulePlaceholderPage
-                    title="Painel de Incidentes e Alertas"
-                    description="Gestão de alertas ALERTA/CRITICO e predições da IA."
-                  />
-                }
-              />
+              <Route path="/" element={<DashboardPage />} />
+              <Route path="/alertas" element={<AlertasPage />} />
+
               <Route
                 path="/pontos"
                 element={

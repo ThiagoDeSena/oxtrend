@@ -17,8 +17,11 @@ target/
 # Variáveis de Ambiente e Segredos
 .env
 .env.*
+.env.prod
 !*.env.example
 !**/.env.example
+!.env.*.example
+!**/.env.*.example
 **/application-local.yml
 **/application-local.yaml
 

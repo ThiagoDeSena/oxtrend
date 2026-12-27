@@ -26,6 +26,7 @@ import java.time.Duration;
 import java.time.OffsetDateTime;
 import java.util.*;
 import java.util.function.Function;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -36,6 +37,8 @@ public class TelemetriaService {
     private static final BigDecimal CEM = new BigDecimal("100.00");
     private static final long MAX_DIAS_CONSULTA_WEB = 7L;
     private static final int MAX_HORAS_DATASET_IA = 720; // até 30 dias para modelos de IA
+    private static final Pattern MAC_HEX_12_PATTERN = Pattern.compile("^[0-9A-F]{12}$");
+    private static final Pattern MAC_COLON_PATTERN = Pattern.compile("^([0-9A-F]{2}:){5}[0-9A-F]{2}$");
 
     private final DispositivoRepository dispositivoRepository;
     private final PontoMonitoramentoRepository pontoRepository;
@@ -48,7 +51,7 @@ public class TelemetriaService {
      */
     @Transactional
     public IngestaoTelemetriaResponse ingerir(IngestaoTelemetriaRequest request) {
-        String macNormalizado = request.macAddress().trim().toUpperCase();
+        String macNormalizado = normalizarMacAddress(request.macAddress());
 
         Dispositivo dispositivo = dispositivoRepository.findByMacAddress(macNormalizado)
                 .orElseThrow(() -> new ResourceNotFoundException(
@@ -358,6 +361,23 @@ public class TelemetriaService {
         }
 
         return ponto;
+    }
+
+    private String normalizarMacAddress(String rawMac) {
+        if (rawMac == null) {
+            throw new BusinessRuleException("MAC Address inválido (esperados 12 dígitos hexadecimais): null");
+        }
+        String candidate = rawMac.trim().toUpperCase().replace("-", ":");
+        if (MAC_HEX_12_PATTERN.matcher(candidate).matches()) {
+            return String.format("%s:%s:%s:%s:%s:%s",
+                    candidate.substring(0, 2), candidate.substring(2, 4), candidate.substring(4, 6),
+                    candidate.substring(6, 8), candidate.substring(8, 10), candidate.substring(10, 12));
+        }
+        if (MAC_COLON_PATTERN.matcher(candidate).matches()) {
+            return candidate;
+        }
+        throw new BusinessRuleException(
+                "MAC Address inválido (esperados 12 dígitos hexadecimais): " + rawMac);
     }
 
     private UUID resolverEmpresaId(UUID empresaIdInformado) {

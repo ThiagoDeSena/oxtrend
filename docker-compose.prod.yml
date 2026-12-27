@@ -1,0 +1,73 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: oxtrend-postgres-prod
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-oxtrend_db}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASS}
+    volumes:
+      - oxtrend_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME:-oxtrend_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - oxtrend-net
+
+  oxtrend-api:
+    build:
+      context: ./oxtrend-api
+      dockerfile: Dockerfile
+    container_name: oxtrend-api-prod
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PORT: 8080
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-oxtrend_db}
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
+      SHOW_SQL: "false"
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRATION_MINUTES: ${JWT_EXPIRATION_MINUTES:-480}
+      IOT_API_KEY: ${IOT_API_KEY}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS}
+      BOOTSTRAP_SUPER_ADMIN_ENABLED: ${BOOTSTRAP_SUPER_ADMIN_ENABLED:-true}
+      BOOTSTRAP_SUPER_ADMIN_NOME: ${BOOTSTRAP_SUPER_ADMIN_NOME:-Admin OxTrend}
+      BOOTSTRAP_SUPER_ADMIN_EMAIL: ${BOOTSTRAP_SUPER_ADMIN_EMAIL}
+      BOOTSTRAP_SUPER_ADMIN_SENHA: ${BOOTSTRAP_SUPER_ADMIN_SENHA}
+      BOOTSTRAP_SUPER_ADMIN_TROCAR_SENHA: ${BOOTSTRAP_SUPER_ADMIN_TROCAR_SENHA:-true}
+      IOT_OFFLINE_TIMEOUT_MINUTES: ${IOT_OFFLINE_TIMEOUT_MINUTES:-5}
+    networks:
+      - oxtrend-net
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: oxtrend-caddy-prod
+    restart: unless-stopped
+    depends_on:
+      - oxtrend-api
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN_NAME: ${DOMAIN_NAME}
+    volumes:
+      - ./infra/oci/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - oxtrend-net
+
+volumes:
+  oxtrend_pgdata:
+  caddy_data:
+  caddy_config:
+
+networks:
+  oxtrend-net:
+    driver: bridge

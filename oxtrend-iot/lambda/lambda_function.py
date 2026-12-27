@@ -20,6 +20,7 @@ DYNAMODB_TABLE_NAME = os.environ.get("DYNAMODB_TABLE_NAME", "").strip()
 HTTP_TIMEOUT_SECONDS = float(os.environ.get("HTTP_TIMEOUT_SECONDS", "8"))
 
 _MAC_HEX_12_RE = re.compile(r"^[0-9A-F]{12}$")
+_MAC_COLON_RE = re.compile(r"^([0-9A-F]{2}:){5}[0-9A-F]{2}$")
 
 _dynamodb_table = (
     boto3.resource("dynamodb").Table(DYNAMODB_TABLE_NAME)
@@ -40,8 +41,8 @@ def _normalize_mac(raw_mac: Any) -> str:
     mac = str(raw_mac).strip().upper().replace("-", ":")
     if _MAC_HEX_12_RE.match(mac):
         mac = ":".join(mac[i : i + 2] for i in range(0, 12, 2))
-    if not mac:
-        raise ValueError("MAC Address vazio.")
+    if not _MAC_COLON_RE.match(mac):
+        raise ValueError(f"MAC Address inválido: {raw_mac}")
     return mac
 
 

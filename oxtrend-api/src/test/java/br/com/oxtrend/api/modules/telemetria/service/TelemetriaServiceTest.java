@@ -224,4 +224,55 @@ class TelemetriaServiceTest {
         assertThat(dataset.cilindroAtualPressaoInicialBar()).isEqualByComparingTo("198.00");
         assertThat(dataset.pontoMonitoramentoId()).isEqualTo(ponto.getId());
     }
+
+    @Test
+    void ingerirDeveNormalizarMacSemDoisPontosOuComHifens() {
+        Dispositivo disp = criarDispositivoVinculado();
+        disp.setMacAddress("60:8A:E9:18:15:AC");
+        OffsetDateTime ts = OffsetDateTime.now();
+
+        when(dispositivoRepository.findByMacAddress("60:8A:E9:18:15:AC")).thenReturn(Optional.of(disp));
+        when(leituraRepository.existsByDispositivoIdAndTimestampLeitura(disp.getId(), ts)).thenReturn(true);
+
+        IngestaoTelemetriaResponse respCompacto = telemetriaService.ingerir(new IngestaoTelemetriaRequest(
+                " 608ae91815ac ",
+                new BigDecimal("180.00"),
+                null,
+                null,
+                null,
+                ts,
+                null
+        ));
+
+        IngestaoTelemetriaResponse respHifen = telemetriaService.ingerir(new IngestaoTelemetriaRequest(
+                "60-8a-e9-18-15-ac",
+                new BigDecimal("180.00"),
+                null,
+                null,
+                null,
+                ts,
+                null
+        ));
+
+        assertThat(respCompacto.duplicada()).isTrue();
+        assertThat(respHifen.duplicada()).isTrue();
+        verify(dispositivoRepository, times(2)).findByMacAddress("60:8A:E9:18:15:AC");
+    }
+
+    @Test
+    void ingerirDeveRejeitarMacAddressInvalidoComBusinessRuleException() {
+        assertThatThrownBy(() -> telemetriaService.ingerir(new IngestaoTelemetriaRequest(
+                "608AE91815",
+                new BigDecimal("150.00"),
+                null,
+                null,
+                null,
+                OffsetDateTime.now(),
+                null
+        )))
+                .isInstanceOf(BusinessRuleException.class)
+                .hasMessageContaining("MAC Address inválido");
+
+        verifyNoInteractions(dispositivoRepository);
+    }
 }
